@@ -19,7 +19,8 @@ const latestDiaryEntries = (await getCollection("diary"))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
     .slice(0, 3);
 const techGroups = t.about.techGroups as Array<[string, string[]]>;
-const workDescriptions = { site: t.works.site, aiFrame: t.works.aiFrame };
+const workDescriptions = { site: t.works.site, japanNow: t.works.japanNow, aiFrame: t.works.aiFrame };
+const workTitles: Partial<Record<string, string>> = { japanNow: t.works.japanNowTitle };
 ---
 
 <section>
@@ -106,7 +107,7 @@ const workDescriptions = { site: t.works.site, aiFrame: t.works.aiFrame };
         {
             site.works.map((work) => (
                 <WorkCard
-                    title={work.title}
+                    title={workTitles[work.id] ?? work.title}
                     href={work.href}
                     isAiFrame={work.id === "aiFrame"}
                 >

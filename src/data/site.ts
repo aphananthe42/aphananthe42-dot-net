@@ -21,6 +21,12 @@ export const site = {
             tags: ["Astro", "TypeScript", "Tailwind CSS", "Cloudflare"],
         },
         {
+            id: "japanNow",
+            title: "いまの日本",
+            href: "https://japan-now.aphananthe42.workers.dev",
+            tags: ["TanStack Start", "React", "TypeScript", "Tailwind CSS", "Cloudflare"],
+        },
+        {
             id: "aiFrame",
             title: "AI Frame",
             href: "https://apps.apple.com/ja/app/ai-frame-art-on-widget/id6740455268",
