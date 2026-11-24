@@ -9,7 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: "https://aphananthe42.net",
   redirects: {
-    "/en/": "/",
+    "/ja/": "/",
   },
   integrations: [sitemap()],
   vite: {
