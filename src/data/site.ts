@@ -27,6 +27,12 @@ export const site = {
             tags: ["TanStack Start", "React", "TypeScript", "Tailwind CSS", "Cloudflare"],
         },
         {
+            id: "tamayureHamster",
+            title: "玉揺れハムスター",
+            href: "https://tamayure-hamster.aphananthe42.workers.dev/",
+            tags: ["TypeScript", "Three.js", "Cloudflare"],
+        },
+        {
             id: "aiFrame",
             title: "AI Frame",
             href: "https://apps.apple.com/ja/app/ai-frame-art-on-widget/id6740455268",
