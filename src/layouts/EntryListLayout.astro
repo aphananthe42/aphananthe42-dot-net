@@ -2,8 +2,9 @@
 interface Props {
     title: string;
     emoji?: string;
+    lead?: string;
 }
-const { title, emoji } = Astro.props;
+const { title, emoji, lead } = Astro.props;
 ---
 
 <h1
@@ -16,5 +17,12 @@ const { title, emoji } = Astro.props;
 >
 </div>
 <div class="xl:w-2/5 max-w-2xl mx-auto font-notosansjp-tw px-6 my-10">
+    {
+        lead && (
+            <p class="mb-8 text-center text-base text-fg-body lg:text-lg">
+                {lead}
+            </p>
+        )
+    }
     <slot />
 </div>

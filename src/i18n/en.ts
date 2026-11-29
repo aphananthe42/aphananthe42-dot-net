@@ -19,6 +19,6 @@ export const en = {
     },
     discontinued: "🛑 Service discontinued",
   },
-  games: { viewAll: "View all games" },
-  diary: { viewAll: "View all diary" },
+  games: { viewAll: "View all games", lead: "Slightly odd little games you can play right in your browser.", play: "Play" },
+  diary: { viewAll: "View all diary", lead: "Scribbles on the back of a flyer." },
 };

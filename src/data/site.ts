@@ -41,7 +41,7 @@ export const site = {
             category: "game",
             title: "お辞儀ハンコ",
             href: "https://ojigi-hanko.aphananthe42.workers.dev/",
-            tags: ["TypeScript", "Three.js", "Cloudflare"],
+            tags: ["TypeScript", "Cloudflare"],
         },
         {
             id: "aiFrame",
