@@ -9,6 +9,16 @@ export const en = {
     certificationsList: ["TOEIC 860", "Certified ScrumMaster (CSM)", "AWS Certified Cloud Practitioner", "AWS Certified Developer", "AWS Certified SysOps Administrator", "JDLA Deep Learning for GENERAL (G Certification)"],
     languagesList: ["Japanese", "English"],
   },
-  works: { site: "aphananthe42.net is my personal website.", tamayureHamsterTitle: "Tamayure Hamster", tamayureHamster: "A hamster with big, heavy balls. Every step makes them sway, and it wobbles. How far can it walk across the winding single-plank bridge?", ojigiHankoTitle: "Bowing Hanko", ojigiHanko: "Make each hanko \"bow\" deeper than the last, and keep stamping the approval form.", japanNowTitle: "Japan Now", japanNow: "Web app that estimates what people in Japan are doing right now, based on official time-use survey data.", aiFrame: "iOS App that lets you display AI-generated art on your home screen.", discontinued: "🛑 Service discontinued" },
+  works: {
+    items: {
+      site: { description: "aphananthe42.net is my personal website." },
+      japanNow: { title: "Japan Now", description: "Web app that estimates what people in Japan are doing right now, based on official time-use survey data." },
+      tamayureHamster: { title: "Tamayure Hamster", description: "A hamster with big, heavy balls. Every step makes them sway, and it wobbles. How far can it walk across the winding single-plank bridge?" },
+      ojigiHanko: { title: "Bowing Hanko", description: "Make each hanko \"bow\" deeper than the last, and keep stamping the approval form." },
+      aiFrame: { description: "iOS App that lets you display AI-generated art on your home screen." },
+    },
+    discontinued: "🛑 Service discontinued",
+  },
+  games: { viewAll: "View all games" },
   diary: { viewAll: "View all diary" },
 };

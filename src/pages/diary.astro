@@ -2,12 +2,13 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EntryListLayout from "../layouts/EntryListLayout.astro";
+import { site } from "../data/site";
 
 const diaryEntries = await getCollection("diary");
 ---
 
 <BaseLayout>
-    <EntryListLayout title="Diary">
+    <EntryListLayout {...site.sections.diary}>
         {
             diaryEntries
                 .sort(

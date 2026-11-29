@@ -1,0 +1,35 @@
+---
+import { translations, type Locale } from "../i18n";
+import { site } from "../data/site";
+import WorkCard from "./WorkCard.astro";
+import TechTag from "./TechTag.astro";
+
+type Work = (typeof site.works)[number];
+interface Props {
+    locale: Locale;
+    works: readonly Work[];
+}
+const { locale, works } = Astro.props;
+const t = translations[locale];
+const items: Record<Work["id"], { title?: string; description: string }> = t.works.items;
+---
+
+<div class="mt-4 space-y-4">
+    {
+        works.map((work) => (
+            <WorkCard
+                title={items[work.id].title ?? work.title}
+                href={work.href}
+                isAiFrame={work.id === "aiFrame"}
+            >
+                <Fragment slot="status">{t.works.discontinued}</Fragment>
+                <Fragment slot="description">{items[work.id].description}</Fragment>
+                <Fragment slot="tech-stacks">
+                    {work.tags.map((tag) => (
+                        <TechTag>{tag}</TechTag>
+                    ))}
+                </Fragment>
+            </WorkCard>
+        ))
+    }
+</div>

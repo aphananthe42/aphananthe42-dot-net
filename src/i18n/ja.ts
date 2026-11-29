@@ -9,6 +9,16 @@ export const ja = {
     certificationsList: ["TOEIC 860", "認定スクラムマスター（CSM）", "AWS認定 Cloud Practitioner", "AWS認定 Developer", "AWS認定 SysOps Administrator", "JDLA Deep Learning for GENERAL（G検定）"],
     languagesList: ["日本語", "英語"],
   },
-  works: { site: "この個人サイトです。", tamayureHamsterTitle: "玉揺れハムスター", tamayureHamster: "タマが大きくて重いハムスター。歩くたびにタマが揺れてグラグラ。曲がりくねった一本橋を、どこまで歩ける？", ojigiHankoTitle: "お辞儀ハンコ", ojigiHanko: "前のハンコより深く「お辞儀」させて、稟議書に押し続けよう。", japanNowTitle: "いまの日本", japanNow: "社会生活基本調査のデータをもとに、いま日本の人々が何をしているかを推計して表示するWebアプリです。", aiFrame: "AIで生成した画像をホーム画面のウィジェットに表示できるiOSアプリです。", discontinued: "🛑 サービス終了済み" },
+  works: {
+    items: {
+      site: { description: "この個人サイトです。" },
+      japanNow: { title: "いまの日本", description: "社会生活基本調査のデータをもとに、いま日本の人々が何をしているかを推計して表示するWebアプリです。" },
+      tamayureHamster: { title: "玉揺れハムスター", description: "タマが大きくて重いハムスター。歩くたびにタマが揺れてグラグラ。曲がりくねった一本橋を、どこまで歩ける？" },
+      ojigiHanko: { title: "お辞儀ハンコ", description: "前のハンコより深く「お辞儀」させて、稟議書に押し続けよう。" },
+      aiFrame: { description: "AIで生成した画像をホーム画面のウィジェットに表示できるiOSアプリです。" },
+    },
+    discontinued: "🛑 サービス終了済み",
+  },
+  games: { viewAll: "ゲーム一覧を見る" },
   diary: { viewAll: "日記一覧を見る" },
 };

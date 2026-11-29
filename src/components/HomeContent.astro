@@ -7,7 +7,7 @@ import { site } from "../data/site";
 import SectionLayout from "../layouts/SectionLayout.astro";
 import Separator from "./Separator.astro";
 import LinkLogo from "./LinkLogo.astro";
-import WorkCard from "./WorkCard.astro";
+import WorkList from "./WorkList.astro";
 import TechTag from "./TechTag.astro";
 
 interface Props {
@@ -19,8 +19,9 @@ const latestDiaryEntries = (await getCollection("diary"))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
     .slice(0, 3);
 const techGroups = t.about.techGroups as Array<[string, string[]]>;
-const workDescriptions = { site: t.works.site, tamayureHamster: t.works.tamayureHamster, ojigiHanko: t.works.ojigiHanko, japanNow: t.works.japanNow, aiFrame: t.works.aiFrame };
-const workTitles: Partial<Record<string, string>> = { tamayureHamster: t.works.tamayureHamsterTitle, ojigiHanko: t.works.ojigiHankoTitle, japanNow: t.works.japanNowTitle };
+const apps = site.works.filter((work) => work.category !== "game");
+const featuredGames = site.works.filter((work) => work.category === "game").slice(0, 2);
+const gamesHref = locale === "en" ? "/en/games/" : "/games/";
 ---
 
 <section>
@@ -37,7 +38,7 @@ const workTitles: Partial<Record<string, string>> = { tamayureHamster: t.works.t
     </div>
 </section>
 <Separator />
-<SectionLayout title={site.sections.about}
+<SectionLayout {...site.sections.about}
     ><div class="mt-4 text-[15px] lg:text-xl text-fg font-notosansjp-tw">
         <div class="border-l-2 border-outline pl-4">
             <p class="font-roboto-tw font-bold">{t.about.role}</p>
@@ -102,31 +103,23 @@ const workTitles: Partial<Record<string, string>> = { tamayureHamster: t.works.t
     </div></SectionLayout
 >
 <Separator />
-<SectionLayout title={site.sections.works}
-    ><div class="mt-4 space-y-4">
-        {
-            site.works.map((work) => (
-                <WorkCard
-                    title={workTitles[work.id] ?? work.title}
-                    href={work.href}
-                    isAiFrame={work.id === "aiFrame"}
-                >
-                    <Fragment slot="status">{t.works.discontinued}</Fragment>
-                    <Fragment slot="description">
-                        {workDescriptions[work.id]}
-                    </Fragment>
-                    <Fragment slot="tech-stacks">
-                        {work.tags.map((tag) => (
-                            <TechTag>{tag}</TechTag>
-                        ))}
-                    </Fragment>
-                </WorkCard>
-            ))
-        }
+<SectionLayout {...site.sections.apps}
+    ><WorkList locale={locale} works={apps} /></SectionLayout
+>
+<Separator />
+<SectionLayout {...site.sections.games}
+    ><WorkList locale={locale} works={featuredGames} /><div
+        class="mt-4 flex justify-end"
+    >
+        <a
+            href={gamesHref}
+            class="font-roboto-tw text-base font-bold text-link underline decoration-link/50 underline-offset-4 hover:text-link-hover lg:text-xl"
+            >{t.games.viewAll}</a
+        >
     </div></SectionLayout
 >
 <Separator />
-<SectionLayout title={site.sections.diary}
+<SectionLayout {...site.sections.diary}
     ><div class="mt-4">
         <ul class="space-y-3">
             {
@@ -161,7 +154,7 @@ const workTitles: Partial<Record<string, string>> = { tamayureHamster: t.works.t
     </div></SectionLayout
 >
 <Separator />
-<SectionLayout title={site.sections.contact}
+<SectionLayout {...site.sections.contact}
     ><div class="mt-4 space-y-2 font-roboto-tw text-base lg:text-xl">
         <p>
             <span class="text-fg-muted">{site.contact.email}</span>

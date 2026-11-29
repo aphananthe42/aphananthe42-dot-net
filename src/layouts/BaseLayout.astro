@@ -9,8 +9,12 @@ const websiteTitle = "aphananthe42.net";
 interface Props {
     locale?: Locale;
     showLanguageSwitcher?: boolean;
+    /** Locale-independent path used by the language switcher, e.g. "/games/". */
+    path?: string;
 }
-const { locale = "ja", showLanguageSwitcher = false } = Astro.props;
+const { locale = "ja", showLanguageSwitcher = false, path = "/" } = Astro.props;
+const jaHref = path;
+const enHref = `/en${path}`;
 ---
 
 <html lang={locale}>
@@ -52,7 +56,7 @@ const { locale = "ja", showLanguageSwitcher = false } = Astro.props;
                             aria-label="Language"
                         >
                             <a
-                                href="/"
+                                href={jaHref}
                                 class={
                                     locale === "ja"
                                         ? "text-fg"
@@ -63,7 +67,7 @@ const { locale = "ja", showLanguageSwitcher = false } = Astro.props;
                             </a>
                             <span class="text-fg-muted">/</span>
                             <a
-                                href="/en/"
+                                href={enHref}
                                 class={
                                     locale === "en"
                                         ? "text-fg"

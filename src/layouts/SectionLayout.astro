@@ -1,12 +1,16 @@
 ---
-const { title } = Astro.props;
+interface Props {
+    title: string;
+    emoji?: string;
+}
+const { title, emoji } = Astro.props;
 ---
 
 <div class="w-3/4 xl:w-2/4 max-w-2xl mx-auto">
     <p
         class="text-fg text-xl lg:text-3xl font-roboto-tw font-black"
     >
-        {title}
+        {emoji && <span aria-hidden="true" class="mr-2">{emoji}</span>}{title}
     </p>
     <slot />
 </div>
