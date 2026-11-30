@@ -19,9 +19,13 @@ const images = import.meta.glob<{ default: ImageMetadata }>(
 const games = site.works
     .filter((work) => work.category === "game")
     .map((work) => {
-        const item = t.works.items[work.id] as { title?: string; description: string };
+        const item = t.works.items[work.id] as {
+            title?: string;
+            description: string;
+        };
         const image = images[`../images/games/${work.id}.png`]?.default;
-        if (!image) throw new Error(`Missing image: src/images/games/${work.id}.png`);
+        if (!image)
+            throw new Error(`Missing image: src/images/games/${work.id}.png`);
         return {
             ...work,
             title: item.title ?? work.title,
@@ -33,16 +37,14 @@ const games = site.works
 
 <EntryListLayout {...site.sections.games} lead={t.games.lead}>
     <div class="space-y-8">
-        {
-            games.map((game) => (
-                <GameCard
-                    title={game.title}
-                    href={game.href}
-                    description={game.description}
-                    image={game.image}
-                    playLabel={t.games.play}
-                />
-            ))
-        }
+        {games.map((game) => (
+            <GameCard
+                title={game.title}
+                href={game.href}
+                description={game.description}
+                image={game.image}
+                playLabel={t.games.play}
+            />
+        ))}
     </div>
 </EntryListLayout>

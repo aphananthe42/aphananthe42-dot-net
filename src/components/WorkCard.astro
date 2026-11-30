@@ -17,13 +17,11 @@ const { title, href, isAiFrame = false } = Astro.props;
     >
         {isAiFrame ? <s>{title}</s> : title}
     </a>
-    {
-        isAiFrame && (
-            <span class="ml-2 text-base font-normal text-fg-body lg:text-lg">
-                <slot name="status" />
-            </span>
-        )
-    }
+    {isAiFrame && (
+        <span class="ml-2 text-base font-normal text-fg-body lg:text-lg">
+            <slot name="status" />
+        </span>
+    )}
     <p class="mt-3 text-base text-fg-body lg:text-xl">
         <slot name="description" />
     </p>

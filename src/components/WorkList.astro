@@ -11,25 +11,24 @@ interface Props {
 }
 const { locale, works } = Astro.props;
 const t = translations[locale];
-const items: Record<Work["id"], { title?: string; description: string }> = t.works.items;
+const items: Record<Work["id"], { title?: string; description: string }> =
+    t.works.items;
 ---
 
 <div class="mt-4 space-y-4">
-    {
-        works.map((work) => (
-            <WorkCard
-                title={items[work.id].title ?? work.title}
-                href={work.href}
-                isAiFrame={work.id === "aiFrame"}
-            >
-                <Fragment slot="status">{t.works.discontinued}</Fragment>
-                <Fragment slot="description">{items[work.id].description}</Fragment>
-                <Fragment slot="tech-stacks">
-                    {work.tags.map((tag) => (
-                        <TechTag>{tag}</TechTag>
-                    ))}
-                </Fragment>
-            </WorkCard>
-        ))
-    }
+    {works.map((work) => (
+        <WorkCard
+            title={items[work.id].title ?? work.title}
+            href={work.href}
+            isAiFrame={work.id === "aiFrame"}
+        >
+            <Fragment slot="status">{t.works.discontinued}</Fragment>
+            <Fragment slot="description">{items[work.id].description}</Fragment>
+            <Fragment slot="tech-stacks">
+                {work.tags.map((tag) => (
+                    <TechTag>{tag}</TechTag>
+                ))}
+            </Fragment>
+        </WorkCard>
+    ))}
 </div>
