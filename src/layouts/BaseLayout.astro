@@ -5,7 +5,7 @@ import { translations, type Locale } from "../i18n";
 import { site } from "../data/site";
 
 const canonicalURL = new URL(Astro.url.pathname, "https://aphananthe42.net");
-const ogpImageURL = new URL("/ogp.png", canonicalURL);
+const ogpImageURL = new URL("/ogp.png?v=2", canonicalURL);
 const websiteTitle = "aphananthe42.net";
 interface Props {
     locale?: Locale;
