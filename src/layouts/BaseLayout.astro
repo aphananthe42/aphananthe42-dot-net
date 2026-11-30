@@ -53,7 +53,6 @@ const languages = [
         <meta property="og:image" content={ogpImageURL} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@aphananthe42" />
-        <Font cssVariable="--font-bricolage" preload />
         <Font cssVariable="--font-roboto" preload />
     </head>
     <body class="page-grid flex min-h-dvh flex-col">
@@ -66,7 +65,7 @@ const languages = [
         <header class="container-page flex flex-wrap items-center justify-between gap-x-3 py-2">
             <a
                 href={homeHref}
-                class="py-2.5 max-[21rem]:text-sm font-display font-bold text-fg transition-colors duration-200 hover:text-link"
+                class="py-2.5 max-[21rem]:text-sm font-bold text-fg transition-colors duration-200 hover:text-link"
             >
                 {site.name}<span class="max-[24rem]:hidden">.net</span>
             </a>

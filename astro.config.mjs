@@ -45,15 +45,6 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: "Bricolage Grotesque",
-      cssVariable: "--font-bricolage",
-      weights: [700],
-      styles: ["normal"],
-      subsets: ["latin"],
-      fallbacks: japaneseFallbacks,
-    },
-    {
-      provider: fontProviders.fontsource(),
       name: "Roboto",
       cssVariable: "--font-roboto",
       weights: [400, 700],

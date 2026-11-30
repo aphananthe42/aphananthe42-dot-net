@@ -2,7 +2,6 @@
 @plugin '@tailwindcss/typography';
 
 @theme inline {
-  --font-display: var(--font-bricolage);
   --font-body: var(--font-roboto);
 }
 /* Palette sampled from the main icon: dark room, mint hoodie, skin, hair highlight. */
@@ -49,7 +48,6 @@
   h2,
   h3 {
     color: var(--color-fg);
-    font-family: var(--font-display);
     font-weight: 700;
     line-height: 1.3;
     text-wrap: balance;
