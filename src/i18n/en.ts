@@ -1,4 +1,5 @@
 export const en = {
+  skipToContent: "Skip to content",
   about: {
     role: "Freelance iOS Engineer",
     bioIntro: "I work on iOS app development.",

@@ -4,13 +4,16 @@ interface Props {
     emoji?: string;
 }
 const { title, emoji } = Astro.props;
+const id = title.toLowerCase();
 ---
 
-<div class="w-3/4 xl:w-2/4 max-w-2xl mx-auto">
-    <p
-        class="text-fg text-xl lg:text-3xl font-roboto-tw font-black"
-    >
-        {emoji && <span aria-hidden="true" class="mr-2">{emoji}</span>}{title}
-    </p>
-    <slot />
-</div>
+<section id={id} aria-labelledby={`${id}-heading`} class="container-page">
+    <div class="grid gap-6 border-t border-outline py-12 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-12 md:py-16">
+        <h2 id={`${id}-heading`} class="self-start text-2xl md:sticky md:top-8">
+            {emoji && <span aria-hidden="true" class="mr-2">{emoji}</span>}{title}
+        </h2>
+        <div class="min-w-0">
+            <slot />
+        </div>
+    </div>
+</section>

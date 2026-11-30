@@ -2,33 +2,18 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EntryListLayout from "../layouts/EntryListLayout.astro";
+import DiaryList from "../components/DiaryList.astro";
 import { site } from "../data/site";
 import { translations } from "../i18n";
 
-const diaryEntries = await getCollection("diary");
+const diaryEntries = (await getCollection("diary")).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const { lead } = translations.ja.diary;
 ---
 
-<BaseLayout>
-    <EntryListLayout {...site.sections.diary} lead={translations.ja.diary.lead}>
-        {
-            diaryEntries
-                .sort(
-                    (a, b) =>
-                        (b.data.date as Date).getTime() -
-                        (a.data.date as Date).getTime(),
-                )
-                .map((entry) => (
-                    <div class="mt-4 rounded-xl border border-outline bg-surface p-3 transition-colors duration-200 hover:border-outline-hover hover:bg-surface-hover">
-                        <a href={`/diary/${entry.id}`} class="block">
-                            <p class="text-lg text-fg-strong">
-                                {entry.data.title}
-                            </p>
-                            <p class="text-right text-fg-body">
-                                {entry.data.date.toISOString().slice(0, 10)}
-                            </p>
-                        </a>
-                    </div>
-                ))
-        }
+<BaseLayout title={site.sections.diary.title} description={lead}>
+    <EntryListLayout {...site.sections.diary} lead={lead}>
+        <DiaryList entries={diaryEntries} />
     </EntryListLayout>
 </BaseLayout>

@@ -15,7 +15,7 @@ const items: Record<Work["id"], { title?: string; description: string }> =
     t.works.items;
 ---
 
-<div class="mt-4 space-y-4">
+<div class="divide-y divide-outline">
     {works.map((work) => (
         <WorkCard
             title={items[work.id].title ?? work.title}

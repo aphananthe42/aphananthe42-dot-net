@@ -8,24 +8,31 @@ interface Props {
 const { title, href, isAiFrame = false } = Astro.props;
 ---
 
-<article class="rounded-lg border border-outline bg-surface p-5 lg:p-6">
-    <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="font-roboto-tw text-lg font-bold text-link underline decoration-link/50 underline-offset-4 transition-colors duration-200 hover:text-link-hover lg:text-2xl"
-    >
-        {isAiFrame ? <s>{title}</s> : title}
-    </a>
-    {isAiFrame && (
-        <span class="ml-2 text-base font-normal text-fg-body lg:text-lg">
-            <slot name="status" />
-        </span>
-    )}
-    <p class="mt-3 text-base text-fg-body lg:text-xl">
+<article class="py-6 first:pt-0 last:pb-0">
+    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h3 class="text-xl">
+            <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={[
+                    "transition-colors duration-200",
+                    isAiFrame
+                        ? "text-fg-muted line-through hover:text-fg"
+                        : "text-link-underline",
+                ]}
+            >{title}</a>
+        </h3>
+        {isAiFrame && (
+            <span class="text-sm text-fg-muted">
+                <slot name="status" />
+            </span>
+        )}
+    </div>
+    <p class="mt-2">
         <slot name="description" />
     </p>
-    <div class="mt-4 flex flex-wrap gap-2 text-sm text-fg-tag lg:text-base">
+    <ul class="mt-3 flex flex-wrap gap-1.5">
         <slot name="tech-stacks" />
-    </div>
+    </ul>
 </article>

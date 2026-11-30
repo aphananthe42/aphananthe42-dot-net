@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GamesContent from "../../components/GamesContent.astro";
+import { site } from "../../data/site";
+import { translations } from "../../i18n";
 ---
 
-<BaseLayout locale="en" showLanguageSwitcher path="/games/">
+<BaseLayout locale="en" showLanguageSwitcher path="/games/" title={site.sections.games.title} description={translations.en.games.lead}>
     <GamesContent locale="en" />
 </BaseLayout>

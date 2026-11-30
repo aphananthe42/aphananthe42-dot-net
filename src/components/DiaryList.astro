@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from "astro:content";
+import FormattedDate from "./FormattedDate.astro";
+
+interface Props {
+    entries: CollectionEntry<"diary">[];
+}
+const { entries } = Astro.props;
+---
+
+<ul class="divide-y divide-outline border-y border-outline" lang="ja">
+    {entries.map((entry) => (
+        <li>
+            <a
+                href={`/diary/${entry.id}`}
+                class="group flex flex-col gap-x-8 py-4 sm:flex-row sm:items-baseline"
+            >
+                <FormattedDate date={entry.data.date} />
+                <span class="phrase font-bold text-fg transition-colors duration-200 group-hover:text-link">
+                    {entry.data.title}
+                </span>
+            </a>
+        </li>
+    ))}
+</ul>

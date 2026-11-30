@@ -1,8 +1,12 @@
 <div
-  class="prose prose-invert
-    prose-h1:font-bold prose-h1:text-xl
-    prose-a:text-link prose-p:text-justify prose-img:rounded-lg
-    break-words mx-auto mt-8 text-fg"
+  class="prose prose-invert max-w-none leading-[1.9]
+    prose-headings:text-fg prose-strong:text-fg prose-headings:mt-12 prose-headings:mb-4 prose-h3:text-xl
+    prose-a:text-link prose-a:underline-offset-4 prose-a:hover:text-link-hover
+    prose-img:mx-auto prose-img:w-full prose-img:max-w-md prose-img:rounded-xl
+    prose-hr:my-10 prose-hr:border-outline
+    prose-li:marker:text-fg-muted
+    [&>hr:first-child]:hidden
+    mt-8 text-fg-body"
 >
   <slot />
 </div>

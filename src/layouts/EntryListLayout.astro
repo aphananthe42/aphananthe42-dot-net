@@ -7,22 +7,12 @@ interface Props {
 const { title, emoji, lead } = Astro.props;
 ---
 
-<h1
-    class="text-fg text-3xl lg:text-6xl text-center font-roboto-tw font-bold mt-9 lg:mt-20"
->
-    {emoji && <span aria-hidden="true" class="mr-3">{emoji}</span>}{title}
-</h1>
-<div
-    class="w-4/5 lg:w-1/4 mx-auto mt-4 lg:mt-8 border-t-2 border-outline rounded-full"
->
-</div>
-<div class="xl:w-2/5 max-w-2xl mx-auto font-notosansjp-tw px-6 my-10">
-    {
-        lead && (
-            <p class="mb-8 text-center text-base text-fg-body lg:text-lg">
-                {lead}
-            </p>
-        )
-    }
-    <slot />
+<div class="container-page pt-10 pb-16 md:pt-16">
+    <h1 class="text-4xl md:text-5xl">
+        {emoji && <span aria-hidden="true" class="mr-3">{emoji}</span>}{title}
+    </h1>
+    {lead && <p class="phrase mt-4">{lead}</p>}
+    <div class="mt-10">
+        <slot />
+    </div>
 </div>

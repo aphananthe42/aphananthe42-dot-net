@@ -1,7 +1,8 @@
 ---
 import { Font } from "astro:assets";
 import "../styles/global.css";
-import type { Locale } from "../i18n";
+import { translations, type Locale } from "../i18n";
+import { site } from "../data/site";
 
 const canonicalURL = new URL(Astro.url.pathname, "https://aphananthe42.net");
 const ogpImageURL = new URL("/ogp.png", canonicalURL);
@@ -11,84 +12,111 @@ interface Props {
     showLanguageSwitcher?: boolean;
     /** Locale-independent path used by the language switcher, e.g. "/games/". */
     path?: string;
+    /** Page title; omitted on the home page. */
+    title?: string;
+    description?: string;
 }
-const { locale = "ja", showLanguageSwitcher = false, path = "/" } = Astro.props;
-const jaHref = path;
-const enHref = `/en${path}`;
+const {
+    locale = "ja",
+    showLanguageSwitcher = false,
+    path = "/",
+    title,
+    description = "aphananthe42's personal website",
+} = Astro.props;
+const pageTitle = title ? `${title} | ${websiteTitle}` : websiteTitle;
+const homeHref = locale === "en" ? "/en/" : "/";
+const navLinks = [
+    { href: `${homeHref}games/`, label: site.sections.games.title },
+    { href: "/diary/", label: site.sections.diary.title },
+];
+const languages = [
+    { locale: "ja", href: path, label: "JA", name: "日本語" },
+    { locale: "en", href: `/en${path}`, label: "EN", name: "English" },
+];
 ---
 
 <html lang={locale}>
     <head prefix="og: https://ogp.me/ns#">
         <meta charset="utf-8" />
-        <meta name="description" content="aphananthe42's personal website" />
-        <meta name="viewport" content="width=device-width" />
+        <meta name="description" content={description} />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="generator" content={Astro.generator} />
         <link rel="icon" type="image/png" href="/favicon.png" />
-        <title>{websiteTitle}</title>
+        <meta name="theme-color" content="#1b1c20" />
+        <title>{pageTitle}</title>
 
         <meta property="og:url" content={canonicalURL} />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content={websiteTitle} />
-        <meta
-            property="og:description"
-            content="aphananthe42's personal website"
-        />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
         <meta property="og:site_name" content={websiteTitle} />
         <meta property="og:image" content={ogpImageURL} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@aphananthe42" />
+        <Font cssVariable="--font-bricolage" preload />
         <Font cssVariable="--font-roboto" preload />
-        <Font cssVariable="--font-notosansjp" preload />
     </head>
-    <body class="page-grid w-screen min-h-screen flex flex-col bg-page">
-        <header>
-            <div class="flex items-center justify-between p-3">
-                <a
-                    href={locale === "en" ? "/en/" : "/"}
-                    class="text-fg font-roboto-tw font-bold"
-                >
-                    aphananthe42.net
-                </a>
+    <body class="page-grid flex min-h-dvh flex-col">
+        <a
+            href="#main"
+            class="sr-only rounded-lg bg-link px-4 py-2 font-bold text-page focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10"
+        >
+            {translations[locale].skipToContent}
+        </a>
+        <header class="container-page flex flex-wrap items-center justify-between gap-x-3 py-2">
+            <a
+                href={homeHref}
+                class="py-2.5 max-[21rem]:text-sm font-display font-bold text-fg transition-colors duration-200 hover:text-link"
+            >
+                {site.name}<span class="max-[24rem]:hidden">.net</span>
+            </a>
+            <div class="flex items-center gap-2.5 text-sm min-[24rem]:gap-4 sm:gap-6">
+                <nav class="flex gap-3 min-[24rem]:gap-4 sm:gap-6" aria-label="Main">
+                    {
+                        navLinks.map(({ href, label }) => {
+                            const isCurrent = Astro.url.pathname.startsWith(href);
+                            return (
+                                <a
+                                    href={href}
+                                    aria-current={isCurrent ? "true" : undefined}
+                                    class="border-b-2 border-transparent py-2.5 text-fg-body transition-colors duration-200 hover:text-fg aria-[current]:border-link aria-[current]:text-fg"
+                                >
+                                    {label}
+                                </a>
+                            );
+                        })
+                    }
+                </nav>
                 {
                     showLanguageSwitcher && (
                         <nav
-                            class="mr-3 flex items-center gap-1 font-roboto-tw text-sm"
+                            class="flex border-l border-outline pl-2 sm:gap-1 sm:pl-5"
                             aria-label="Language"
                         >
-                            <a
-                                href={jaHref}
-                                class={
-                                    locale === "ja"
-                                        ? "text-fg"
-                                        : "text-fg-muted hover:text-fg"
-                                }
-                            >
-                                JA
-                            </a>
-                            <span class="text-fg-muted">/</span>
-                            <a
-                                href={enHref}
-                                class={
-                                    locale === "en"
-                                        ? "text-fg"
-                                        : "text-fg-muted hover:text-fg"
-                                }
-                            >
-                                EN
-                            </a>
+                            {languages.map((language) => (
+                                <a
+                                    href={language.href}
+                                    hreflang={language.locale}
+                                    lang={language.locale}
+                                    aria-label={`${language.label} – ${language.name}`}
+                                    aria-current={
+                                        locale === language.locale ? "true" : undefined
+                                    }
+                                    class="min-w-6 px-0.5 py-2.5 text-center text-fg-muted transition-colors duration-200 hover:text-fg aria-[current]:font-bold aria-[current]:text-fg"
+                                >
+                                    {language.label}
+                                </a>
+                            ))}
                         </nav>
                     )
                 }
             </div>
         </header>
-        <main class="flex-grow">
+        <main id="main" tabindex="-1" class="flex grow flex-col outline-none">
             <slot />
         </main>
-        <footer class="h-14 mt-10 lg:mt-20 mb-0">
-            <hr />
-            <p
-                class="text-fg text-sm lg:text-lg text-center font-roboto-tw font-normal p-6 lg:p-16"
-            >
+        <footer class="container-page">
+            <p class="border-t border-outline py-8 text-sm text-fg-muted">
                 © 2026 aphananthe42
             </p>
         </footer>

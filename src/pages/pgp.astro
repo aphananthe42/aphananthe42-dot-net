@@ -1,4 +1,6 @@
 ---
+import EntryListLayout from "../layouts/EntryListLayout.astro";
+import { site } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const pgpFingerprint = "034B 3A42 7FFC 7E23 5876 7A02 3066 32F8 37CB EE08";
@@ -18,15 +20,14 @@ GIOlluQA/2mptkkJAVtUBq4xFH5bY6zE1gye9TQnvqPJSRpRDLMP=Iqzi
 `;
 ---
 
-<BaseLayout>
-    <div class="w-3/4 xl:w-2/5 mx-auto mt-10 lg:mt-20">
-        <p class="text-fg text-sm">
-            {pgpFingerprint}
-        </p>
-        <hr class="my-6" />
+<BaseLayout title={site.contact.pgp}>
+    <EntryListLayout title={site.contact.pgp}>
+        <h2 class="text-lg">Fingerprint</h2>
+        <p class="mt-2 font-mono text-sm select-all">{pgpFingerprint}</p>
+        <h2 class="mt-10 text-lg">Public Key</h2>
         <pre
-            class="text-fg text-sm break-words whitespace-pre-wrap">
-            {pgpPublicKey}
-        </pre>
-    </div>
+            class="mt-3 w-fit max-w-full break-all whitespace-pre-wrap rounded-xl border border-outline bg-surface p-4 font-mono text-xs sm:text-sm leading-relaxed select-all"
+            set:text={pgpPublicKey.trim()}
+        />
+    </EntryListLayout>
 </BaseLayout>

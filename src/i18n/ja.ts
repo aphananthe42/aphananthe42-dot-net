@@ -1,4 +1,5 @@
 export const ja = {
+  skipToContent: "本文へ移動",
   about: {
     role: "フリーランスiOSエンジニア",
     bioIntro: "iOSアプリを作る仕事をしています。",

@@ -6,6 +6,16 @@ import rehypeRaw from 'rehype-raw'
 import rehypeExternalLinks from 'rehype-external-links'
 import tailwindcss from '@tailwindcss/vite';
 
+// Web fonts cover Latin only; Japanese glyphs come from the visitor's system.
+const japaneseFallbacks = [
+  "Hiragino Sans",
+  "Noto Sans JP",
+  "Noto Sans CJK JP",
+  "BIZ UDPGothic",
+  "Meiryo",
+  "sans-serif",
+];
+
 export default defineConfig({
   site: "https://aphananthe42.net",
   redirects: {
@@ -35,15 +45,21 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: "Roboto",
-      cssVariable: "--font-roboto",
-      weights: [400, 700, 900],
+      name: "Bricolage Grotesque",
+      cssVariable: "--font-bricolage",
+      weights: [700],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: japaneseFallbacks,
     },
     {
       provider: fontProviders.fontsource(),
-      name: "Noto Sans JP",
-      cssVariable: "--font-notosansjp",
-      weights: [400, 700, 900],
+      name: "Roboto",
+      cssVariable: "--font-roboto",
+      weights: [400, 700],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: japaneseFallbacks,
     },
   ],
 });
