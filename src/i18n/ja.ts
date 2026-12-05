@@ -14,7 +14,7 @@ export const ja = {
     items: {
       site: { description: "この個人サイトです。" },
       japanNow: { title: "いまの日本", description: "社会生活基本調査のデータをもとに、いま日本の人々が何をしているかを推計して表示するWebアプリです。" },
-      magarikado: { title: "まがりかど", description: "夜道を家まで帰る、短いホラーゲーム。" },
+      magarikado: { title: "まがりかど", description: "日が暮れてしまった。この町の路地には、人ではないものが歩いている。曲がり角の鏡で先をたしかめて、見つからないように家まで帰ろう。" },
       ojigiHanko: { title: "お辞儀ハンコ", description: "前のハンコより深く「お辞儀」させて、稟議書に押し続けよう。" },
       tamayureHamster: { title: "玉揺れハムスター", description: "タマが大きくて重いハムスター。歩くたびにタマが揺れてグラグラ。曲がりくねった一本橋を、どこまで歩ける？" },
       aiFrame: { description: "AIで生成した画像をホーム画面のウィジェットに表示できるiOSアプリです。" },
