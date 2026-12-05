@@ -14,8 +14,9 @@ export const en = {
     items: {
       site: { description: "aphananthe42.net is my personal website." },
       japanNow: { title: "Japan Now", description: "Web app that estimates what people in Japan are doing right now, based on official time-use survey data." },
-      tamayureHamster: { title: "Tamayure Hamster", description: "A hamster with big, heavy balls. Every step makes them sway, and it wobbles. How far can it walk across the winding single-plank bridge?" },
+      magarikado: { title: "Magarikado", description: "A short horror game about walking home along a dark street at night." },
       ojigiHanko: { title: "Bowing Hanko", description: "Make each hanko \"bow\" deeper than the last, and keep stamping the approval form." },
+      tamayureHamster: { title: "Tamayure Hamster", description: "A hamster with big, heavy balls. Every step makes them sway, and it wobbles. How far can it walk across the winding single-plank bridge?" },
       aiFrame: { description: "iOS App that lets you display AI-generated art on your home screen." },
     },
     discontinued: "🛑 Service discontinued",

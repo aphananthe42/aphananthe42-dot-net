@@ -4,7 +4,7 @@ import { site } from "../data/site";
 import WorkCard from "./WorkCard.astro";
 import TechTag from "./TechTag.astro";
 
-type Work = (typeof site.works)[number];
+type Work = Extract<(typeof site.works)[number], { category: "app" }>;
 interface Props {
     locale: Locale;
     works: readonly Work[];

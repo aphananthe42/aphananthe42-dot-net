@@ -30,18 +30,22 @@ export const site = {
             tags: ["TanStack Start", "React", "TypeScript", "Tailwind CSS", "Cloudflare"],
         },
         {
-            id: "tamayureHamster",
+            id: "magarikado",
             category: "game",
-            title: "玉揺れハムスター",
-            href: "https://tamayure-hamster.aphananthe42.workers.dev/",
-            tags: ["TypeScript", "Three.js", "Cloudflare"],
+            title: "まがりかど",
+            href: "https://magarikado.aphananthe42.workers.dev/",
         },
         {
             id: "ojigiHanko",
             category: "game",
             title: "お辞儀ハンコ",
             href: "https://ojigi-hanko.aphananthe42.workers.dev/",
-            tags: ["TypeScript", "Cloudflare"],
+        },
+        {
+            id: "tamayureHamster",
+            category: "game",
+            title: "玉揺れハムスター",
+            href: "https://tamayure-hamster.aphananthe42.workers.dev/",
         },
         {
             id: "aiFrame",

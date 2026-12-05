@@ -20,7 +20,10 @@ const latestDiaryEntries = (await getCollection("diary"))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
     .slice(0, 3);
 const techGroups = t.about.techGroups as Array<[string, string[]]>;
-const apps = site.works.filter((work) => work.category !== "game");
+type Work = (typeof site.works)[number];
+const apps = site.works.filter(
+    (work): work is Extract<Work, { category: "app" }> => work.category === "app",
+);
 const gamesHref = locale === "en" ? "/en/games/" : "/games/";
 const bulletList = "list-disc space-y-1.5 pl-5 marker:text-link";
 ---
