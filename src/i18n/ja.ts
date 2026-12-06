@@ -21,6 +21,6 @@ export const ja = {
     },
     discontinued: "🛑 サービス終了済み",
   },
-  games: { viewAll: "ゲーム一覧を見る", lead: "ブラウザですぐ遊べる、ちょっと変なゲームを作っています。", play: "遊んでみる" },
+  games: { viewAll: "ゲーム一覧を見る", lead: "ブラウザで気軽に遊べるゲームを作っています。実況、配信への使用ご自由にどうぞ。", play: "遊んでみる" },
   diary: { viewAll: "日記一覧を見る", lead: "チラシの裏の雑記" },
 };
