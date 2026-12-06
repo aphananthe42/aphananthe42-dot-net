@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import FormattedDate from "./FormattedDate.astro";
+import Phrase from "./Phrase.astro";
 
 interface Props {
     entries: CollectionEntry<"diary">[];
@@ -17,7 +18,7 @@ const { entries } = Astro.props;
             >
                 <FormattedDate date={entry.data.date} />
                 <span class="phrase font-bold text-fg transition-colors duration-200 group-hover:text-link">
-                    {entry.data.title}
+                    <Phrase text={entry.data.title} />
                 </span>
             </a>
         </li>

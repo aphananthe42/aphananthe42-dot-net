@@ -8,6 +8,7 @@ import SectionLayout from "../layouts/SectionLayout.astro";
 import DiaryList from "./DiaryList.astro";
 import GameList from "./GameList.astro";
 import LinkLogo from "./LinkLogo.astro";
+import Phrase from "./Phrase.astro";
 import WorkList from "./WorkList.astro";
 import TechTag from "./TechTag.astro";
 
@@ -46,9 +47,9 @@ const bulletList = "list-disc space-y-1.5 pl-5 marker:text-link";
         </h1>
         <p class="mt-5 text-lg font-bold text-link">{t.about.role}</p>
         <p class="phrase mt-2">
-            {t.about.bioIntro}
+            <Phrase text={t.about.bioIntro} />
             <br />
-            {t.about.bioOutro}
+            <Phrase text={t.about.bioOutro} />
         </p>
         <div class="mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
             {site.socialLinks.map((link) => (

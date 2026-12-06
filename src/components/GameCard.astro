@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import Phrase from "./Phrase.astro";
 
 interface Props {
     title: string;
@@ -37,7 +38,7 @@ const {
     </div>
     <div class="flex grow flex-col p-5">
         <Heading class="text-xl">{title}</Heading>
-        <p class="mt-2 mb-4">{description}</p>
+        <p class="phrase mt-2 mb-4"><Phrase text={description} /></p>
         <span class="mt-auto font-bold text-link group-hover:text-link-hover">
             {playLabel}
             <span

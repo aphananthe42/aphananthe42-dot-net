@@ -53,8 +53,12 @@
     text-wrap: balance;
   }
   /* Break Japanese at phrase boundaries where supported. */
-  :lang(ja) :is(h1, h2, h3, .phrase) {
+  :lang(ja) :is(h1, h2, h3) {
     word-break: auto-phrase;
+  }
+  /* Text rendered with <Phrase> carries <wbr> between phrases. */
+  .phrase {
+    word-break: keep-all;
   }
   p,
   li {

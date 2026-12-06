@@ -3,6 +3,7 @@ import { translations, type Locale } from "../i18n";
 import { site } from "../data/site";
 import WorkCard from "./WorkCard.astro";
 import TechTag from "./TechTag.astro";
+import Phrase from "./Phrase.astro";
 
 type Work = Extract<(typeof site.works)[number], { category: "app" }>;
 interface Props {
@@ -23,7 +24,7 @@ const items: Record<Work["id"], { title?: string; description: string }> =
             isAiFrame={work.id === "aiFrame"}
         >
             <Fragment slot="status">{t.works.discontinued}</Fragment>
-            <Fragment slot="description">{items[work.id].description}</Fragment>
+            <Fragment slot="description"><Phrase text={items[work.id].description} /></Fragment>
             <Fragment slot="tech-stacks">
                 {work.tags.map((tag) => (
                     <TechTag>{tag}</TechTag>

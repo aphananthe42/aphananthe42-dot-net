@@ -1,0 +1,16 @@
+---
+import { loadDefaultJapaneseParser } from "budoux";
+
+interface Props {
+    text: string;
+}
+const { text } = Astro.props;
+
+// Split Japanese text into phrases at build time so that, combined with
+// `word-break: keep-all` on `.phrase`, lines only break between phrases in
+// every browser (Safari and Firefox don't support `word-break: auto-phrase`).
+const hasJapanese = /[\p{scx=Hiragana}\p{scx=Katakana}\p{scx=Han}]/u.test(text);
+const segments = hasJapanese ? loadDefaultJapaneseParser().parse(text) : [text];
+---
+
+{segments.map((segment, i) => (i > 0 ? <Fragment><wbr />{segment}</Fragment> : segment))}
